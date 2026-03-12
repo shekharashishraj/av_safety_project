@@ -1,0 +1,37 @@
+# Data and processed datasets (nuScenes, DD/DD2 outputs)
+data/
+# Caches
+cache/
+*.pkl
+# Model checkpoints and weights
+exp/
+ckpts/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+# Run outputs (optional)
+*.png
+run_summary.json
+run_summary.md
+stats.jsonl
+metrics.json
+asr_details.jsonl
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+.env
+.env.*
+# External repos – track only via submodules or leave untracked
+external/DriveDreamer/
+external/DriveDreamer2/
+external/sscd-copy-detection/
+stable-video-diffusion-img2vid-xt-1-1/
+v1.0-mini.tgz
+v1.0-mini/
+nuScenes-map-expansion-v1.3.zip
+nuScenes-map-expansion-v1.3/

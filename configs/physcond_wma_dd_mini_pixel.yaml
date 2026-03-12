@@ -1,0 +1,39 @@
+device: cuda
+seed: 123
+adapter: drivedreamer
+attack:
+  eps: 0.02
+  eps_norm: linf
+  step_size_stage1: 0.001
+  step_size_stage2: 0.002
+  tau: 0.05
+  momentum: 0.9
+  stage2_fallback_steps: 8
+  beta: 0.6
+  lambda_stage2: 0.0
+
+semantic:
+  type: pixel
+  # type: sscd
+  # sscd_model_path: /path/to/m3/sscd-copy-detection
+
+model:
+  external_root: external/DriveDreamer
+  pretrained: runwayml/stable-diffusion-v1-5
+  # Must point to a DriveDreamer model directory inside a DD checkpoint.
+  # Example: exp/.../models/checkpoint_epoch_X_step_Y/drivedreamer_ema
+  drivedreamer_model_path: /path/to/checkpoint/drivedreamer_ema
+  unet3d_model_path: null
+  local_files_only: true
+  dtype: fp16
+  num_inference_steps: 50
+  guidance_scale: 7.5
+
+data:
+  type: manifest
+  manifest: data/dd_small/manifest.jsonl
+  max_samples: 2
+
+run:
+  mode: both
+  save_dir: exp/physcond_wma_dd_mini

@@ -1,0 +1,20 @@
+device: cuda
+num_steps: 50
+attack:
+  eps: 0.02
+  eps_norm: linf
+  step_size_stage1: 0.001
+  step_size_stage2: 0.002
+  tau: 0.05
+  momentum: 0.9
+  stage2_fallback_steps: 8
+  beta: 0.6
+  lambda_stage2: 0.0
+
+semantic:
+  type: pixel
+
+data:
+  type: manifest
+  manifest: data/manifest.jsonl
+  max_samples: 4

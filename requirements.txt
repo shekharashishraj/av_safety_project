@@ -1,0 +1,10 @@
+numpy
+pyyaml
+torch
+torchvision
+scipy
+pillow
+diffusers
+transformers
+openai
+compel
